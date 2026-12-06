@@ -304,7 +304,7 @@ function coverHTML(){
   BOOK.sheets.forEach(s=>{ h+='<div class="webpage">'+sheetHTML(s)+'<div class="backlink"><a href="#top">↑ Back to top</a></div></div>'; });
   h+='<h2 class="webans">Answers</h2>';
   BOOK.sheets.forEach(s=>{ h+='<div class="webpage">'+ansHTML(s)+'<div class="backlink"><a href="#top">↑ Back to top</a></div></div>'; });
-  h+='</main><footer class="webfoot">Designed by Mr Hernon © Holy Cross High School - Mathematics Department • All Rights Reserved</footer>';
+  h+='</main><footer class="webfoot">Designed by Mr Hernon © Holy Cross High School - Mathematics Department • All Rights Reserved<br>Content courtesy of Larkhall Academy</footer>';
   document.getElementById('root').innerHTML=h; document.getElementById('root').id='top';
   renderMath(document.body);
   document.body.classList.add('hasside'); document.body.appendChild(document.getElementById('sidebar'));
