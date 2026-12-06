@@ -361,7 +361,7 @@ function coverHTML(){
     h+='<div class="pg" id="pg-ans-'+n+'"><div class="webpage">'+ansHTML(s)+'<div class="toans"><a href="#/sheet-'+n+'" data-go="sheet-'+n+'">← Back to Sheet '+n+'</a></div></div>'+pn(13+k)+'</div>'; });
   h+='</main><div class="fpop" id="fpop"><div class="fbox"><button class="fclose" id="fx" title="Close">×</button>'+formHTML()+'</div></div>';
   h+='<aside class="sidebar" id="sidebar"><div id="sl"><a href="#formulae" class="sf">Formulae List</a><div class="sg">Revision Sheets</div>'+N.map(n=>'<a href="#/sheet-'+n+'" data-go="sheet-'+n+'">Sheet '+n+'</a>').join('')+'<div class="sg">Answers</div>'+N.map(n=>'<a href="#/ans-'+n+'" data-go="ans-'+n+'">Sheet '+n+' answers</a>').join('')+'</div></aside>';
-  h+='<footer class="webfoot">Designed by Mr Hernon © Holy Cross High School - Mathematics Department • All Rights Reserved<br>Content courtesy of Larkhall Academy</footer>';
+  h+='<footer class="webfoot">Designed by Mr Hernon © Holy Cross High School - Mathematics Department • All Rights Reserved</footer>';
   const root=document.getElementById('root'); root.innerHTML=h; root.id='top';
   renderMath(document.body);
   const $=q=>document.querySelector(q), $$=q=>Array.from(document.querySelectorAll(q));
