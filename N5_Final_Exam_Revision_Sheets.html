@@ -356,7 +356,7 @@ function coverHTML(){
   N.forEach((n,k)=>{ const s=BOOK.sheets[k];
     h+='<div class="pg" id="pg-ans-'+n+'"><div class="webpage">'+ansHTML(s)+'<div class="toans"><a href="#/sheet-'+n+'" data-go="sheet-'+n+'">← Back to Sheet '+n+'</a></div></div>'+pn(13+k)+'</div>'; });
   h+='</main><div class="fpop" id="fpop"><div class="fbox"><button class="fclose" id="fx" title="Close">×</button>'+formHTML()+'</div></div>';
-  h+='<aside class="sidebar" id="sidebar"><input id="sq" placeholder="Search…" autocomplete="off"><div id="sl"><a href="#formulae" class="sf">Formulae List</a><div class="sg">Revision Sheets</div>'+N.map(n=>'<a href="#/sheet-'+n+'" data-go="sheet-'+n+'">Sheet '+n+'</a>').join('')+'<div class="sg">Answers</div>'+N.map(n=>'<a href="#/ans-'+n+'" data-go="ans-'+n+'">Sheet '+n+' answers</a>').join('')+'</div></aside>';
+  h+='<aside class="sidebar" id="sidebar"><div id="sl"><a href="#formulae" class="sf">Formulae List</a><div class="sg">Revision Sheets</div>'+N.map(n=>'<a href="#/sheet-'+n+'" data-go="sheet-'+n+'">Sheet '+n+'</a>').join('')+'<div class="sg">Answers</div>'+N.map(n=>'<a href="#/ans-'+n+'" data-go="ans-'+n+'">Sheet '+n+' answers</a>').join('')+'</div></aside>';
   h+='<footer class="webfoot">Designed by Mr Hernon © Holy Cross High School - Mathematics Department • All Rights Reserved<br>Content courtesy of Larkhall Academy</footer>';
   const root=document.getElementById('root'); root.innerHTML=h; root.id='top';
   renderMath(document.body);
@@ -381,7 +381,6 @@ function coverHTML(){
   $('#fx').onclick=()=>pop.classList.remove('on'); pop.addEventListener('click',e=>{ if(e.target===pop) pop.classList.remove('on'); });
   document.addEventListener('keydown',e=>{ if(e.key==='Escape') pop.classList.remove('on'); });
   $('#menub').onclick=()=>{ const hd=document.body.classList.toggle('nosb'); layout(); if(!mobile()) try{ localStorage.setItem('revMenuHidden',hd?'1':'0'); }catch(e){} };
-  $('#sq').addEventListener('input',e=>{ const v=e.target.value.toLowerCase().trim(); $$('#sl a').forEach(a=>a.style.display=(!v||a.textContent.toLowerCase().includes(v))?'':'none'); $$('#sl .sg').forEach(g=>g.style.display=v?'none':''); });
   function setZoom(v){ Z=v/100; $('.webmain').style.zoom=Z; layout(); $('#zv').textContent=v+'%'; $('#zoom').value=v; try{ localStorage.setItem('revZoom',String(v)); }catch(e){} }
   $('#zoom').addEventListener('input',e=>setZoom(+e.target.value)); $('#zv').onclick=()=>setZoom(170);
   let z0=170; try{ const z=+localStorage.getItem('revZoom'); if(z>=50&&z<=250) z0=z; }catch(e){}
